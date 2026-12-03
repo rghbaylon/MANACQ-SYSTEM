@@ -1,0 +1,1034 @@
+=== PAGE 1 ===
+PROJECT PROPOSAL
+WEB-BASED STUDENT RELATIONSHIP MANAGEMENT SYSTEM FOR CHMSU
+Project Information Details
+Project Proponent Ron Gabriel H. Baylon
+Lead Higher Education Institution Carlos Hilado Memorial State University (CHMSU)
+Implementing Agency Carlos Hilado Memorial State University
+Collaborating Offices/Units To be identified and confirmed by CHMSU
+General Category Information Systems Development and Digital Transformation
+Thematic Area Higher Education, Student Services, and Information Technology
+Proposed Project Duration Six (6) Months
+Proposed Project Budget ₱84,500.00
+Funding Source For confirmation
+Institutional Counterpart For assessment and confirmation
+Total Project Valuation For confirmation
+Submitted by:
+Ron Gabriel H. Baylon
+Project Proponent
+Endorsed by:
+To be completed by the authorized 
+department head, dean, or university 
+official.
+
+=== PAGE 2 ===
+I. RATIONALE, BACKGROUND, AND JUSTIFICATION
+1.1 Problem Statement
+Higher education institutions manage various student-related concerns, requests,  
+feedback, and service inquiries. These may involve academic matters, enrollment,  
+student  records,  student  affairs,  and  other  university  services.  Handling  these 
+concerns  requires  communication  and  coordination  between  students  and  the 
+appropriate offices.
+When student concerns are recorded through separate communication channels  
+or manual procedures, it may become difficult to monitor their progress, identify  
+the office responsible for handling them, maintain organized records, and prepare  
+consolidated reports. Students may also have difficulty determining whether their  
+requests have been received, processed, or resolved.
+The  proposed  Web-Based  Student  Relationship  Management  System  for  Carlos 
+Hilado Memorial State University (CHMSU) aims to provide a centralized platform  
+where students can submit concerns, track requests, receive status updates, and  
+provide  feedback.  Authorized  university  personnel  will  be  able  to  review 
+submissions, assign concerns to the appropriate offices, update their status, and  
+generate reports.
+The  proposal  does  not  assume  that  CHMSU  currently  lacks  all  digital  student 
+services. Instead, the existing procedures, systems, and communication channels  
+must first be documented and validated with the concerned university offices. The  
+proposed  system  will  be  designed  to  address  verified  gaps  and  complement 
+existing institutional systems rather than unnecessarily duplicate them.
+The main problem to be addressed is the need for a more organized and traceable  
+process for managing student concerns and service requests.
+Statement of the Problem
+This project will address the following questions:
+1. What procedures, systems, and communication channels are currently used to 
+receive and manage student concerns at CHMSU?
+2. What difficulties do students and authorized personnel experience when 
+submitting, tracking, assigning, and resolving concerns?
+3. How can a web-based system support centralized records, request tracking, 
+office coordination, notifications, and reporting?
+4. How acceptable and usable will the developed system be to its intended users?
+
+=== PAGE 3 ===
+5. To what extent can the system improve the organization, traceability, and 
+monitoring of student concerns during pilot testing?
+1.2 Review of Related Literature
+1.2.1 Local Literature and Context
+The  Philippine  higher  education  environment  requires  institutions  to  consider 
+student  services,  institutional  processes,  information  management,  and  the 
+responsible  use  of  technology.  A  web-based  student  relationship  management 
+system  may  support  these  functions  by  providing  an  organized  method  of 
+receiving concerns, recording actions, and communicating request status.
+The Philippine Data Privacy Act of 2012, or Republic Act No. 10173, establishes  
+protections  for  personal  information  and  applies  to  relevant  personal  data 
+processing activities. Because the proposed system may process student names,  
+university identifiers, contact information, and descriptions of personal concerns,  
+privacy  and  security  must  be  considered  throughout  system  development.  The 
+project must coordinate with the university's authorized privacy and information  
+technology personnel to determine the applicable institutional requirements.
+The  system  will  therefore  be  designed  with  access  restrictions,  appropriate 
+authentication,  limited  collection  of  personal  information,  secure  handling  of 
+records,  and  defined  retention  and  disposal  procedures.  Compliance  must  be 
+assessed against applicable laws and university policies before deployment.
+Source: National Privacy Commission. (n.d.). Republic Act No. 10173 – Data Privacy  
+Act of 2012. https://privacy.gov.ph/data-privacy-act-/
+A CHED proposal guideline may also require specific administrative information, a  
+project work plan, a timetable, itemized expenses, and institutional endorsements,  
+depending on the applicable funding program. The final submission must follow  
+the actual CHED call or funding guideline relevant to the project.
+Source: Commission on Higher Education. (2014). CHED Memorandum Order No.  
+08, series of 2014. https://ched.gov.ph/wp-content/uploads/2017/10/CMO-08-2014.pdf
+1.2.2 International Literature
+Gholami  et  al.  (2018)  examined  student  relationship  management  using  a 
+systematic review of customer relationship management literature. Their study  
+discussed  the  importance  of  organizational  practices,  knowledge  management, 
+technology, and student-oriented approaches in supporting student relationship  
+management.  This  suggests  that  a  successful  system  should  not  be  treated  as 
+software alone. Its implementation should also consider the people who use it and  
+the procedures through which student concerns are managed.
+
+=== PAGE 4 ===
+For the proposed CHMSU system, this means that the development process should  
+involve students, authorized office personnel, information technology staff, and  
+other  relevant  stakeholders.  The  system's  functions  should  be  based  on  actual 
+service workflows and user requirements.
+Source:  Gholami,  H.,  Saman,  M.  Z.  M.,  Mardani,  A.,  &  Streimikiene,  D.  (2018). 
+Proposed analytic framework for student relationship management based on a  
+systematic  review  of  CRM  systems  literature.  Sustainability,  10(4),  1237.  
+https://doi.org/10.3390/su10041237
+Research on student engagement and educational technology also emphasizes that  
+digital tools influence how students participate in higher education. Bond et al.  
+(2020)  mapped  research  on  student  engagement  and  educational  technology, 
+demonstrating the importance of examining technology in relation to the wider  
+student experience. The proposed system will apply this perspective by focusing on 
+accessibility, communication, and the student experience when interacting with  
+university services.
+Source: Bond, M., Buntins, K., Bedenlier, S., Zawacki-Richter, O., & Kerres, M. (2020). 
+Mapping research in student engagement and educational technology in higher  
+education:  A  systematic  evidence  map.  International  Journal  of  Educational 
+Technology in Higher Education, 17, Article 2. https://doi.org/10.1186/s41239-019-
+0176-8
+Bergdahl et al. (2024) reviewed student engagement in higher education learning  
+analytics  and  discussed  the  complexity  of  understanding  student  engagement. 
+Their review supports the need to interpret digital information in context rather  
+than  relying  only  on  system  activity.  Accordingly,  reports  generated  by  the 
+proposed  system  will  be  used  primarily  to  monitor  service  requests  and 
+operational  performance.  They  will  not  automatically  be  treated  as  direct 
+measures of student satisfaction or academic success.
+Source: Bergdahl, N., Bond, M., Sjöberg, J., Dougherty, M., et al. (2024). Unpacking  
+student engagement in higher education learning analytics: A systematic review.  
+International Journal of Educational Technology in Higher Education, 21, Article  
+63. https://doi.org/10.1186/s41239-024-00493-y
+1.2.3 Synthesis and Research Gap
+The reviewed literature indicates that student relationship management involves  
+technology, organizational processes, information management, and the needs of  
+students.  A  web-based  platform  can  support  these  activities,  but  its  usefulness 
+depends  on  whether  it  matches  the  institution's  actual  processes  and  whether 
+users can operate it effectively.
+
+=== PAGE 5 ===
+For CHMSU, the specific procedures and current capabilities for handling student  
+concerns  must  be  established  through  stakeholder  consultation  and  process 
+assessment. The project will not claim that a particular gap exists until it has been  
+validated.
+The  proposed  project  will  address  this  local  information  need  by  examining 
+current  workflows,  gathering  user  requirements,  developing  a  centralized  
+prototype,  and  evaluating  the  system  through  usability  testing  and  pilot  
+implementation. The project will also examine whether a custom-built solution, an  
+existing commercial system, or a software-as-a-service solution is most appropriate 
+for the institution.
+1.3 Conceptual Framework
+The project will use an Input–Process–Output (IPO) framework.
+INPUT PROCESS OUTPUT
+• Student and personnel 
+requirements
+• Existing student 
+concern-handling 
+procedures
+• Relevant university 
+policies and guidelines
+• Hardware, software, 
+and network resources
+• Privacy, security, and 
+access-control 
+requirements
+• User feedback and 
+system evaluation 
+criteria
+1. Review existing 
+workflows and available 
+systems.
+2. Consult students and 
+authorized university 
+personnel.
+3. Analyze functional and 
+non-functional 
+requirements.
+4. Compare system 
+acquisition alternatives.
+5. Design the system 
+architecture, interface, 
+database, and workflows.
+6. Develop or configure 
+the selected solution.
+7. Conduct functional, 
+usability, and security 
+testing.
+8. Train pilot users and 
+implement the system in 
+an approved setting.
+9. Evaluate results and 
+prepare documentation.
+• A web-based student 
+relationship management 
+system or validated 
+prototype
+• Student concern 
+submission and tracking 
+functions
+• An administrative 
+dashboard for authorized 
+personnel
+• Request assignment and 
+status monitoring
+• Notifications and 
+reporting functions, 
+subject to approved 
+configuration
+• System documentation 
+and user guides
+• Testing and evaluation 
+results
+• Recommendations for 
+future improvement and 
+institutional deployment
+
+=== PAGE 6 ===
+The expected long-term outcome is a more organized and traceable process for  
+managing student concerns. The extent of improvement will be assessed during  
+the project and will not be assumed in advance.
+1.4 Significance of the Project
+Students. The system will provide a centralized way to submit concerns, check 
+request status, and receive updates without repeatedly contacting different offices 
+for the same information.
+University offices. Authorized personnel will have an organized record of 
+assigned concerns, their status, and the actions taken.
+University administrators. Consolidated reports may support the monitoring of 
+request volumes, common concern categories, processing times, and unresolved 
+cases.
+Information technology personnel. The project will provide an opportunity to 
+establish documented requirements, access controls, maintenance procedures, and 
+a defined system architecture.
+Future researchers and developers. The project may serve as a reference for 
+future studies on student service systems, institutional process improvement, and 
+digital student relationship management.
+The university. Subject to validation and approval, the system may support digital 
+transformation by improving the traceability and organization of selected student 
+service processes.
+
+=== PAGE 7 ===
+II. PROJECT OBJECTIVES
+2.1 General Objective
+To design, develop, and evaluate a web-based Student Relationship Management  
+System  for  CHMSU  that  supports  the  organized  submission,  monitoring,  
+assignment, and reporting of student concerns and service requests.
+2.2 Specific Objectives
+1. Document and analyze the existing procedures and available systems used to 
+handle student concerns in the selected CHMSU offices.
+2. Identify the functional, technical, usability, privacy, and security requirements 
+of the proposed system.
+3. Evaluate the Build, Buy (Commercial Off-the-Shelf), and Outsource (Software-
+as-a-Service) acquisition options using a documented decision matrix.
+4. Design a system architecture, database, user interface, and workflow based on 
+validated stakeholder requirements.
+5. Develop or configure a system with student accounts, concern submission, 
+request tracking, office assignment, status updates, notifications, and 
+administrative reporting, subject to the approved project scope.
+6. Conduct functional testing, usability evaluation, and appropriate security 
+checks before pilot deployment.
+7. Prepare user documentation, technical documentation, and recommendations 
+for maintenance and future development.
+8. Evaluate the pilot system using agreed indicators such as task completion, user 
+feedback, request traceability, and processing-time measurements where 
+reliable baseline data are available.
+
+=== PAGE 8 ===
+III. METHODOLOGY
+3.1 Project Design
+The project will use an applied information systems development approach. It will  
+combine requirements analysis, system design, implementation, and evaluation.
+The development process will follow an iterative Software Development Life Cycle  
+(SDLC). Feedback from stakeholders will be incorporated at appropriate stages to  
+ensure that the system reflects the needs of students and authorized university  
+personnel.
+The  system  will  first  be  tested  in  a  limited,  approved  pilot  setting.  Wider 
+deployment will depend on the results of the pilot, university approval, privacy  
+and security review,  resource availability, and the institution's implementation  
+procedures.
+3.2 Research Design
+A descriptive and developmental design will be used.
+The  descriptive  component  will  document  current  processes  and  gather  user 
+requirements. The developmental component will involve designing, developing or 
+configuring, and testing the system. A user evaluation will then be conducted to  
+assess usability, functionality, and user acceptance.
+Both  quantitative  and  qualitative  information  may  be  collected.  Quantitative 
+information may include task completion rates, testing results, processing times,  
+and  structured  user  ratings.  Qualitative  information  may  include  interview 
+responses, open-ended survey answers, and suggestions for improvement.
+The evaluation will describe the results observed during the project. It will not  
+claim that the system caused improvements unless the study design and available  
+evidence support such a conclusion.
+3.3 Technical Approach
+The  proposed  system  will  be  browser-based  and  designed  for  use  on  desktop 
+computers, laptops, tablets, and mobile devices.
+The final technology stack will be selected after requirements analysis, acquisition  
+evaluation,  and  consultation  with  authorized  CHMSU  information  technology 
+personnel.  The  following  is  a  preliminary  technical  direction,  not  a  confirmed 
+procurement decision:
+• User interface: Responsive web interface.
+• Application layer: A maintained web development framework.
+
+=== PAGE 9 ===
+• Database: A relational database suitable for structured student concern records.
+• Authentication: Secure account authentication and role-based access control.
+• Notifications: Email or other approved notification channels, subject to 
+configuration and available services.
+• Hosting: An institution-approved server or cloud environment.
+• Backup: Scheduled backups and documented restoration procedures.
+• Security: Encrypted connections, access restrictions, input validation, secure 
+session handling, and appropriate logging.
+• Documentation: Technical documentation, deployment instructions, and user 
+guides.
+No integration with existing student information systems will be assumed. Such  
+integration  will  require  confirmation  of  technical  feasibility,  data  ownership, 
+institutional authorization, and privacy requirements.
+3.4 Proposed System Requirements
+3.4.1 Functional Requirements
+The system is expected to provide the following functions, subject to stakeholder  
+validation:
+1. User account management: Support approved student and personnel 
+accounts.
+2. Student concern submission: Allow students to submit concerns, requests, or 
+feedback through an online form.
+3. Concern categorization: Group submissions by approved categories or 
+responsible offices.
+4. Request tracking: Generate a reference number and display the current status 
+of a submitted request.
+5. Office assignment: Allow authorized personnel to assign or route concerns to 
+the appropriate office.
+6. Status updates: Record status changes and relevant actions taken by 
+authorized personnel.
+7. Notifications: Inform users of selected status changes through approved 
+channels.
+8. Administrative dashboard: Display request counts, categories, statuses, and 
+other approved operational indicators.
+9. Search and filtering: Allow authorized users to locate records based on 
+permitted fields.
+
+=== PAGE 10 ===
+10. Reports: Generate summaries of requests, resolution status, and processing 
+time where reliable data are available.
+11. User and role management: Restrict system functions based on assigned 
+permissions.
+12. Audit trail: Record important actions, such as status changes and 
+assignments, to support accountability.
+13. Feedback collection: Allow students to provide feedback after a request has 
+been handled, where appropriate.
+14. Record management: Support approved retention, archiving, and disposal 
+procedures.
+3.4.2 Non-Functional Requirements
+• Usability: Interfaces should be understandable to intended users.
+• Accessibility: Common tasks should be usable across supported devices and 
+screen sizes.
+• Performance: Common operations should respond within targets established 
+during requirements analysis and testing.
+• Security: Authentication, authorization, secure communication, and 
+appropriate record protection must be implemented.
+• Privacy: Personal information should be limited to what is necessary for the 
+approved purposes.
+• Reliability: The system should handle expected operations consistently and 
+provide appropriate error messages.
+• Maintainability: The code, configuration, and system documentation should 
+support future maintenance.
+• Scalability: The design should allow for reasonable future growth, subject to 
+available resources.
+• Backup and recovery: Backup schedules and restoration procedures should be 
+documented and tested.
+• Compatibility: The interface should support the agreed browsers and device 
+types.
+3.5 IS Strategy Plan
+The IS Strategy Plan will align the proposed system with verified university needs  
+and available resources.
+
+=== PAGE 11 ===
+3.5.1 Current State Analysis
+The  project  team  will  examine  the  selected  offices'  existing  procedures  for 
+receiving, recording, assigning, and resolving student concerns. The review will  
+identify  the  communication  channels  used,  the  information  recorded,  the  
+responsibilities  of  each  office,  and  any  existing  software  or  records  systems 
+involved.
+The assessment will use interviews, process walkthroughs, document review, and  
+stakeholder feedback, subject to approval.
+The findings will be documented in a current-state assessment. No final conclusion  
+about existing CHMSU systems will be made until the relevant information has  
+been collected.
+3.5.2 Preliminary SWOT Analysis
+The following is an initial planning analysis to be validated during the project.
+Strengths
+• A web-based approach can centralize approved concern records.
+• A shared tracking process can make request status easier to monitor.
+• Structured records can support operational reporting.
+Weaknesses
+• System success depends on user adoption and consistent office procedures.
+• Development and maintenance require technical resources.
+• Incomplete or inconsistent data may reduce the usefulness of reports.
+Opportunities
+• Improve digital access to selected student services.
+• Establish more consistent request-handling procedures.
+• Use aggregated service data to identify recurring concerns and operational 
+needs.
+Threats
+• Unauthorized access or exposure of personal information.
+• Limited staff time for training and ongoing maintenance.
+• Network interruptions or hosting problems.
+• Duplication of functions already provided by existing university systems.
+3.5.3 Gap Analysis
+The project team will compare the validated current state with the required future  
+state.
+
+=== PAGE 12 ===
+Area Assessment to Conduct Proposed Future State
+Concern submission Identify existing channels and their limitations Centralized online submission for approved concerns
+Tracking
+Determine how students 
+learn about request 
+progress
+Reference number and 
+status tracking
+Assignment Document how concerns reach responsible offices Recorded assignment and routing process
+Communication Identify current update practices Approved status notifications
+Reporting Review available records and reports Consolidated operational summaries
+Security
+Review current access 
+and record-handling 
+controls
+Role-based access and 
+documented security 
+measures
+Continuity Review existing backup and recovery procedures Approved backup and recovery process
+The gap analysis will be finalized after the current-state assessment. The table  
+represents intended outcomes, not confirmed deficiencies.
+3.5.4 Future State Vision
+The proposed future state is a system in which approved student concerns can be  
+submitted  through  a  common  web  interface,  routed  to  the  appropriate  office, 
+tracked using a reference number, and monitored through authorized dashboards.
+The  system  will  support  rather  than  replace  the  professional  judgment  and 
+responsibilities of university personnel. Sensitive concerns will require suitable  
+access restrictions and handling procedures.
+3.5.5 Strategic Initiatives and Roadmap
+1. Review and document existing student service workflows.
+2. Validate system requirements with students and university personnel.
+3. Assess Build, Buy, and Outsource acquisition options.
+4. Develop or configure the selected solution.
+5. Conduct testing, privacy and security review, and user evaluation.
+6. Implement a limited pilot and prepare recommendations for future 
+deployment.
+
+=== PAGE 13 ===
+3.5.6 Resource Allocation
+The project may require access to a development computer, network connectivity,  
+hosting or deployment resources, software tools, backup storage, and staff time for  
+requirements gathering, development, testing, and training.
+The proposed ₱84,500 budget is preliminary. Actual resource allocation must be  
+reviewed  against  available  university  equipment,  existing  software  licenses, 
+approved hosting arrangements, procurement rules, and any required institutional 
+counterpart.
+3.6 IS Acquisition Proposal
+The project will compare three acquisition alternatives: Build, Buy (Commercial  
+Off-the-Shelf or COTS), and Outsource (Software-as-a-Service or SaaS).
+3.6.1 Build
+Under this option, the project team or an authorized development team creates a  
+system specifically for the validated requirements.
+Potential advantages
+• Greater control over system features and workflow.
+• Greater flexibility for approved customization.
+• Direct control over source code if ownership and licensing arrangements 
+provide it.
+Potential disadvantages
+• Requires development skills, time, testing, and maintenance.
+• Project completion depends on available technical personnel.
+• Security updates and long-term support must be planned.
+3.6.2 Buy: Commercial Off-the-Shelf System
+Under this option, CHMSU selects an existing commercial product and configures it  
+to meet approved requirements where supported.
+Potential advantages
+• Some features may already be available.
+• Vendor documentation and support may be included.
+• Implementation may require less custom development.
+Potential disadvantages
+• License and renewal fees may apply.
+• Customization may be limited.
+
+=== PAGE 14 ===
+• Vendor terms, data export, integration, privacy, and security arrangements 
+require careful review.
+3.6.3 Outsource: Software-as-a-Service
+Under this option, a provider hosts and maintains a system accessed through the  
+internet.
+Potential advantages
+• Hosting and maintenance may be handled by the provider.
+• Deployment may be faster if the service meets requirements.
+• Infrastructure needs may be reduced.
+Potential disadvantages
+• Recurring subscription costs may apply.
+• Data location, access, portability, and deletion must be assessed.
+• Dependence on provider availability and contract terms may create operational 
+risks.
+3.6.4 Preliminary Decision Matrix
+The  following  matrix  is  an  illustrative  planning  assessment,  not  the  result  of 
+completed vendor evaluation. Scores use a scale of 1 to 5, where 1 represents a less  
+favorable assessment and 5 represents a more favorable assessment. No weighted  
+scoring model has been applied.
+Evaluation 
+Criterion Build Buy (COTS) Outsource (SaaS)
+Preliminary 
+financial 
+affordability
+3 4 3
+Scalability 4 4 5
+Implementation 
+risk 2 4 4
+Vendor support 
+and maintenance 2 5 5
+Data security and 
+privacy control 5 4 3
+Customization 5 4 3
+Implementation 
+speed 2 4 5
+Illustrative total 23 29 28
+
+=== PAGE 15 ===
+The scores are subjective and must not be treated as verified facts about specific  
+products.  The  ratings  may  change  after  examining  actual  prices,  technical 
+specifications,  service-level  agreements,  data  protection  terms,  security  
+documentation, licensing conditions, and university procurement requirements.
+3.6.5 Preliminary Acquisition Recommendation
+A configurable COTS solution with limited customization may be investigated as an  
+initial acquisition option because it may provide established features and vendor  
+support while allowing selected institutional workflows to be configured.
+However,  this  is  a  preliminary  recommendation  for  evaluation,  not  a  final 
+procurement  decision.  If  suitable  products  do  not  meet  CHMSU's  validated 
+requirements, privacy expectations, integration needs, or budget, a custom-built or  
+SaaS option may be more appropriate.
+The final decision should be approved by the authorized university offices after a  
+documented technical, financial, security, and procurement assessment.
+3.7 Research Site and Participants
+The proposed project site is Carlos Hilado Memorial State University. The specific  
+campus or offices included in the pilot will be selected in consultation with the  
+university and identified in the approved project plan.
+Potential participants include:
+• Students who use the selected student service processes.
+• Authorized personnel from participating offices.
+• Information technology personnel.
+• University administrators or other stakeholders involved in approving and 
+managing the service process.
+The final number of participants and the sampling method will be determined  
+after identifying the pilot scope. Participation in surveys or interviews will follow  
+applicable  university  requirements,  informed  consent  procedures,  and  privacy 
+safeguards.
+3.8 Data Strategy
+The project may use the following data sources:
+1. Interviews and consultations with authorized personnel.
+2. Student surveys or usability questionnaires.
+3. Existing process documents and approved service procedures.
+4. Synthetic or test records for development and initial testing.
+
+=== PAGE 16 ===
+5. Pilot system logs and request records, subject to authorization.
+6. System testing results and user feedback.
+Only data necessary for the approved project objectives will be collected. Sensitive  
+personal information should not be included in development or demonstration  
+data unless specifically authorized and appropriately protected.
+Where possible, test data will be synthetic or de-identified. Access to operational  
+records  will  be  restricted  to  authorized  individuals,  and  data  retention  and 
+disposal will follow approved institutional procedures.
+3.9 Data Gathering Procedure
+The project will follow these steps:
+1. Secure permission. Obtain the necessary approval from the relevant 
+department, office, or university authority.
+2. Review current processes. Examine existing procedures, forms, 
+communication channels, and available systems.
+3. Conduct stakeholder consultations. Gather requirements from intended users 
+and personnel.
+4. Analyze requirements. Organize the findings into functional, non-functional, 
+privacy, and security requirements.
+5. Design the system. Prepare the system architecture, interface, database 
+structure, and workflow.
+6. Develop or configure the solution. Implement the approved features.
+7. Conduct internal testing. Check functions, access controls, input validation, 
+and error handling.
+8. Conduct user evaluation. Ask selected users to perform representative tasks 
+and provide feedback.
+9. Conduct pilot implementation. Operate the system within the approved scope.
+10. Analyze findings. Summarize test results, user feedback, observed issues, and 
+recommendations.
+3.10 Data Analysis Plan
+Quantitative data will be summarized using appropriate descriptive statistics.
+• Frequency and percentage: To describe participant responses and categories of 
+reported issues.
+• Mean or median ratings: To summarize usability and user acceptance 
+responses when appropriate to the measurement scale.
+
+=== PAGE 17 ===
+• Task completion rate: To measure the proportion of selected user tasks 
+completed successfully.
+• Observed processing time: To compare request-handling times where reliable 
+baseline and pilot measurements are available.
+• Defect counts: To document identified software problems and their resolution 
+status.
+Qualitative responses will be reviewed and grouped into themes such as usability,  
+missing features, communication, workflow issues, and recommendations.
+Any comparison between the existing process and the pilot system will use clearly  
+defined measures and equivalent observation periods where possible. Results will  
+be reported with their limitations, particularly if participant numbers are small or  
+baseline data are incomplete.
+3.11 System Testing and Evaluation
+The following testing activities are proposed:
+Testing Activity Purpose Evidence
+Functional testing
+Verify that required 
+features work as 
+intended
+Test cases and results
+Usability testing
+Assess whether intended 
+users can complete 
+common tasks
+Task observations and 
+user feedback
+Access-control testing
+Check whether roles can 
+access only permitted 
+functions
+Test results and issue log
+Input validation testing Check handling of invalid or incomplete input Test cases and defects
+Responsive interface 
+testing
+Check usability across 
+supported screen sizes
+Device and browser test 
+record
+Backup and restoration 
+testing
+Check the documented 
+recovery procedure Restoration test record
+User acceptance testing
+Confirm whether the 
+system meets agreed 
+requirements
+User acceptance checklist
+Pilot evaluation
+Review system operation 
+within the approved 
+setting
+Evaluation report
+
+=== PAGE 18 ===
+Testing  does  not  guarantee  that  the  system  is  free  of  all  security  risks.  Any 
+significant  issues  identified  during  testing  must  be  addressed  or  documented 
+before the next implementation stage.
+3.12 Ethical, Privacy, and Security Considerations
+The project will follow applicable university rules and relevant legal requirements, 
+including the Data Privacy Act of 2012 where applicable.
+• Collect only necessary personal information.
+• Explain the purpose of surveys and interviews to participants.
+• Obtain required consent and institutional permissions.
+• Restrict access to student records based on authorized roles.
+• Avoid placing sensitive concern descriptions in general notifications.
+• Use secure connections and suitable authentication.
+• Maintain appropriate logs of important administrative actions.
+• Define procedures for backup, retention, correction, and disposal of records.
+• Consult the university's authorized privacy personnel regarding data 
+processing responsibilities and safeguards.
+• Obtain ethics review or clearance if required by the university or the nature of 
+the study.
+The  final  system  design  must  be  reviewed  by  authorized  personnel  before 
+processing actual student records.
+
+=== PAGE 19 ===
+IV. PROJECT TEAM COMPOSITION
+4.1 Personnel Directory
+The following roles are proposed. Actual names, appointments, and institutional  
+commitments must be confirmed before submission.
+Position/Role Name Proposed Responsibility
+Project Proponent/Leader Ron Gabriel H. Baylon
+Overall coordination, 
+requirements 
+documentation, project 
+reporting
+Faculty Adviser/Project 
+Supervisor To be assigned Technical guidance and review
+System Analyst To be assigned
+Workflow analysis and 
+requirements 
+specification
+Web Developer To be assigned System development or configuration
+Database and Security 
+Support To be assigned
+Database design, access 
+controls, backup, and 
+security checks
+Testing and Evaluation 
+Personnel To be assigned
+Test planning, usability 
+evaluation, and 
+documentation
+University Office 
+Representative To be designated
+Validation of office 
+procedures and user 
+requirements
+Privacy/IT Representative To be designated
+Review of applicable 
+privacy, security, and 
+technical requirements
+One person may perform more than one role if permitted and if the workload is  
+manageable.  Final  assignments  should  reflect  actual  personnel  availability  and 
+qualifications.
+4.2 Qualifications Summary
+The  project  team  should  collectively  demonstrate  knowledge  or  experience  in 
+information systems analysis, web development, database management, software  
+testing, project documentation, user consultation, and information security.
+The project proponent's final qualifications should be supported by an updated  
+curriculum  vitae.  Faculty  advisers,  technical  personnel,  and  institutional  
+
+=== PAGE 20 ===
+representatives  should  be  included  only  after  their  participation  has  been 
+confirmed.
+4.3 Role Allocation Across Project Phases
+Project Phase Lead Responsibility Supporting Roles
+Initial assessment Project Leader/System Analyst Faculty Adviser, Office Representatives
+Requirements analysis System Analyst
+Students, Office 
+Representatives, IT 
+Personnel
+Acquisition assessment Project Leader/IT Personnel Procurement or authorized administrative personnel
+System design System Analyst/Developer Database and Security Support
+Development or 
+configuration Developer Database Support, Project Leader
+Testing and evaluation Testing Personnel Intended Users, Developer
+Pilot implementation Project Leader Participating Offices, IT Personnel
+Documentation and 
+reporting Project Leader All assigned team members
+
+=== PAGE 21 ===
+V. BUDGETARY REQUIREMENTS
+5.1 Line-Item Budget Summary
+The following budget is a preliminary planning estimate. It has not been validated  
+against supplier quotations, actual university inventory, approved procurement  
+rules, or the final acquisition decision.
+Budget Category Proposed Amount
+Hardware and Equipment ₱39,000.00
+Software and Online Services ₱12,000.00
+Development and Implementation ₱12,000.00
+Training and Documentation ₱6,500.00
+Maintenance and Support ₱10,000.00
+Contingency ₱5,000.00
+Total Proposed Budget ₱84,500.00
+5.2 Overall Budget Justification
+The budget covers the preliminary resources needed to develop, test, document,  
+and pilot the proposed system. The final budget may change depending on whether 
+suitable  existing  equipment  and  software  can  be  used,  which  acquisition  
+alternative is selected, and whether hosting or other services can be provided by  
+CHMSU.
+No expenditure should be considered approved solely because it appears in this  
+proposal.
+5.3 Itemized Budget Breakdown
+A. Hardware and Equipment
+Item Proposed Amount
+Development computer or laptop ₱30,000.00
+External 1 TB backup storage ₱3,000.00
+Uninterruptible Power Supply (UPS) ₱3,500.00
+Router/networking equipment ₱2,500.00
+Subtotal ₱39,000.00
+These  items  are  provisional.  Existing  university  equipment  should  be  assessed 
+before purchasing additional hardware.
+B. Software and Online Services
+Item Proposed Amount
+Domain, hosting, email notification, 
+and related online services ₱12,000.00
+
+=== PAGE 22 ===
+Subtotal ₱12,000.00
+The  amount  is  an  allowance  rather  than  a  supplier  quotation.  Open-source 
+software and existing institutional infrastructure may reduce the final cost. Paid  
+licenses or subscriptions must be evaluated under the selected acquisition option.
+C. Development and Implementation
+Item Proposed Amount
+Development, configuration, 
+deployment, and implementation 
+allowance
+₱12,000.00
+Subtotal ₱12,000.00
+This  allowance  must  be  reviewed  against  the  approved  project  arrangement, 
+available staff resources, and applicable procurement and compensation rules. It  
+does not represent a confirmed professional service contract.
+D. Training and Documentation
+Item Proposed Amount
+User orientation, manuals, and training 
+materials ₱6,500.00
+Subtotal ₱6,500.00
+E. Maintenance and Support
+Item Proposed Amount
+Initial maintenance, technical support, 
+and corrective work allowance ₱10,000.00
+Subtotal ₱10,000.00
+The period covered by this allowance and the responsible maintenance personnel  
+must be confirmed. Long-term maintenance beyond the project period requires a  
+separate institutional plan.
+F. Contingency
+Item Proposed Amount
+Allowance for approved unforeseen 
+project needs ₱5,000.00
+Subtotal ₱5,000.00
+Contingency funds may be used only in accordance with applicable approval and  
+financial management procedures.
+Budget Note
+
+=== PAGE 23 ===
+The total preliminary estimate is ₱84,500.00. It is not a validated project cost. The  
+final Line-Item Budget must be based on actual requirements, price quotations  
+where required, available institutional resources, and the rules of the intended  
+funding source.
+5.4 Work and Financial Plan (WFP)
+The following is a proposed allocation by project phase. The amounts represent  
+planning estimates and should be reconciled with the final itemized budget before  
+submission.
+Project Phase Proposed Allocation
+Requirements analysis and planning ₱8,000.00
+System design and 
+development/configuration ₱28,000.00
+Hosting, equipment, and technical 
+resources ₱24,000.00
+Testing, pilot deployment, and training ₱10,000.00
+Documentation, maintenance, and 
+support ₱9,500.00
+Contingency ₱5,000.00
+Total ₱84,500.00
+The  WFP  allocation  is  an  alternative  phase-based  presentation  of  the  same 
+proposed budget, not an additional funding request. The final WFP should identify  
+the timing and purpose of each planned expenditure and should reconcile every  
+item with the approved LIB.
+5.5 Funding Sources
+The  funding  source  has  not  yet  been  confirmed.  Potential  arrangements  for 
+consideration include:
+• An approved university project allocation.
+• An eligible research or development grant.
+• An approved institutional counterpart.
+• Another funding arrangement authorized by CHMSU and the relevant funding 
+agency.
+No external funding, university counterpart, or grant award should be represented 
+as committed until supported by official documentation.
+
+=== PAGE 24 ===
+VI. ATTACHMENTS AND SUPPLEMENTARY REQUIREMENTS
+The  following  documents  should  be  prepared  or  secured  as  required  by  the 
+university and the intended funding program.
+6.1 Agency Endorsement
+An endorsement from the authorized department head, dean, university official, or 
+other  required  authority  should  be  attached  after  review  and  approval.  The 
+endorsement must not be treated as granted until signed by the authorized official.
+6.2 Curriculum Vitae
+Attach the updated curriculum vitae of the project proponent and other required  
+project  personnel.  Include  only  verified  educational  qualifications,  relevant 
+experience, and project responsibilities.
+6.3 Data Management Plan
+The Data Management Plan should explain:
+• The types of data to be collected.
+• The purpose and legal or institutional basis for processing.
+• The authorized users and access restrictions.
+• Data storage and security measures.
+• Data sharing, retention, and disposal procedures.
+• Backup and recovery arrangements.
+• The process for responding to data-related incidents.
+• The responsibilities of the project team and relevant university offices.
+The final plan should be reviewed by the appropriate university personnel before  
+any actual student data are processed.
+6.4 Ethics Clearance or Approval
+Obtain ethics review or clearance if required by the university, the funding agency, 
+or the nature of the proposed research. Any surveys, interviews, or collection of  
+personal information must follow the applicable approval and consent procedures.
+6.5 Logical Framework Matrix
+Project 
+Description
+Performance 
+Indicators
+Means of 
+Verification
+Assumptions/
+Risks
+
+=== PAGE 25 ===
+Goal: Support a 
+more organized 
+process for 
+handling student 
+concerns
+Operational 
+indicators defined 
+and assessed 
+during the pilot
+Final evaluation 
+report
+Institutional 
+support and 
+continued user 
+participation
+Outcome: A usable 
+system for 
+approved student 
+service workflows
+Completion of 
+agreed user tasks; 
+user feedback; 
+documented pilot 
+results
+Usability results 
+and pilot report
+Users and offices 
+participate in 
+testing
+Output 1: 
+Validated 
+requirements and 
+acquisition 
+assessment
+Requirements 
+specification and 
+acquisition matrix 
+completed
+Approved project 
+documentation
+Relevant 
+procedures and 
+stakeholders are 
+accessible
+Output 2: 
+Developed or 
+configured system
+Agreed functions 
+implemented and 
+tested
+Test cases and 
+system 
+demonstration
+Resources and 
+technical access 
+are available
+Output 3: 
+Documentation 
+and training 
+materials
+User guide, 
+technical 
+documentation, 
+and orientation 
+materials 
+prepared
+Documents and 
+training records
+Assigned 
+personnel can 
+attend training
+Output 4: Pilot 
+evaluation and 
+recommendations
+Evaluation report 
+completed with 
+findings and 
+limitations
+Pilot data and 
+final report
+Pilot approval and 
+sufficient 
+evaluation data 
+are available
+6.6 References
+Bergdahl, N., Bond, M., Sjöberg, J., Dougherty, M., et al. (2024). Unpacking student 
+engagement in higher education learning analytics: A systematic review. 
+International Journal of Educational Technology in Higher Education, 21, 
+Article 63. https://doi.org/10.1186/s41239-024-00493-y
+Bond, M., Buntins, K., Bedenlier, S., Zawacki-Richter, O., & Kerres, M. (2020). 
+Mapping research in student engagement and educational technology in higher 
+education: A systematic evidence map. International Journal of Educational 
+
+=== PAGE 26 ===
+Technology in Higher Education, 17, Article 2. https://doi.org/10.1186/s41239-
+019-0176-8
+Commission on Higher Education. (2014). CHED Memorandum Order No. 08, series 
+of 2014. https://ched.gov.ph/wp-content/uploads/2017/10/CMO-08-2014.pdf
+Gholami, H., Saman, M. Z. M., Mardani, A., & Streimikiene, D. (2018). Proposed 
+analytic framework for student relationship management based on a 
+systematic review of CRM systems literature. Sustainability, 10(4), 1237. 
+https://doi.org/10.3390/su10041237
+Republic of the Philippines. (2012). Republic Act No. 10173: Data Privacy Act of 
+2012. National Privacy Commission. https://privacy.gov.ph/data-privacy-act-/
+
+=== PAGE 27 ===
+PROPOSED SIX-MONTH IMPLEMENTATION TIMELINE
+Activity Month 1 Month 2 Month 3 Month 4 Month 5 Month 6
+Initial assessment and 
+stakeholder consultation ✓
+Requirements analysis and gap 
+assessment ✓ ✓
+Acquisition evaluation and 
+technology selection ✓
+System architecture and 
+interface design ✓ ✓
+Development or configuration ✓ ✓
+Functional and security testing ✓ ✓
+User evaluation and pilot 
+implementation ✓ ✓
+Training and documentation ✓ ✓
+Final evaluation and project 
+reporting ✓
+The  six-month  schedule  is  proposed  and  assumes  that  approvals,  stakeholder 
+participation,  and  required  resources  are  available  when  needed.  It  may  be 
+revised to match the approved project start date and institutional procedures.
+EXPECTED PROJECT OUTPUTS
+At the end of the proposed project period, the team expects to produce:
+1. A documented assessment of existing student concern-handling processes in 
+the selected project setting.
+2. A validated requirements specification and preliminary IS Strategy Plan.
+3. A documented acquisition assessment comparing Build, Buy, and Outsource 
+alternatives.
+4. A web-based Student Relationship Management System or tested prototype 
+aligned with the approved scope.
+5. Test cases, test results, and a user evaluation report.
+6. User documentation and technical documentation.
+7. A preliminary maintenance, backup, and security plan.
+8. A final project report identifying findings, limitations, and recommendations 
+for future development or deployment.
+
+=== PAGE 28 ===
+CONCLUSION
+The proposed Web-Based Student Relationship Management System for CHMSU is  
+intended to support a more organized and traceable approach to managing student 
+concerns  and  service  requests.  By  combining  requirements  analysis,  system 
+development, acquisition planning, user evaluation, and privacy safeguards, the  
+project seeks to develop a solution that responds to verified institutional needs.
+The project will begin with an assessment of existing processes and systems. Its  
+final  features,  acquisition  approach,  budget,  pilot  scope,  and  implementation 
+arrangements  will  be  confirmed  through  consultation  with  authorized  CHMSU 
+personnel.  Any  wider  deployment  will  depend  on  the  results  of  testing,  
+institutional  approval,  available  resources,  and  compliance  with  applicable 
+requirements.
+

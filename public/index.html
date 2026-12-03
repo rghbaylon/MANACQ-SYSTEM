@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHMSU Student Relationship Management System (SRMS)</title>
+  <meta name="description" content="Centralized Web-Based Student Relationship Management System for Carlos Hilado Memorial State University (CHMSU) supporting concern submission, office triage, tracking, SLA monitoring, and student feedback.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%3E<text y=%2226%22 font-size=%2224%22>🏛️</text></svg>">
+</head>
+<body>
+
+<div id="app">
+  <!-- Top Demo & Role Switcher Banner -->
+  <div class="top-banner">
+    <div class="top-banner-title">
+      <span class="badge">CHMSU-SRMS v1.0</span>
+      <span>Carlos Hilado Memorial State University • Student Services & Digital Governance</span>
+    </div>
+    <div class="role-switcher-container">
+      <span class="role-switcher-label">🎭 Demo Persona Switcher:</span>
+      <button class="role-btn active" data-role="student" title="Ron Gabriel Baylon (BSIS Student)">🎓 Student</button>
+      <button class="role-btn" data-role="registrar" title="Prof. Maria Elena Santos (Office of the Registrar)">📋 Registrar</button>
+      <button class="role-btn" data-role="osas" title="Dean Alex Ramos (Student Affairs)">🏢 OSAS</button>
+      <button class="role-btn" data-role="guidance" title="Dr. Carmela Fernandez (Guidance Counselor)">🩺 Guidance</button>
+      <button class="role-btn" data-role="mis" title="Engr. John Paul Silva (MIS/IT Services)">💻 MIS/IT</button>
+      <button class="role-btn" data-role="admin" title="Dr. Roberto Gomez (University Director/Superadmin)">👑 Superadmin</button>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="main-header">
+    <div class="brand-section" onclick="App.navigateTo('view-landing')">
+      <div class="chmsu-seal">🏛️</div>
+      <div class="brand-text">
+        <h1>CHMSU <span>SRMS</span></h1>
+        <p>Student Relationship Management System</p>
+      </div>
+    </div>
+
+    <button class="mobile-nav-toggle" id="mobileNavBtn" aria-label="Toggle navigation">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-item active" data-view="view-landing">🏠 Home</li>
+      <li class="nav-item" data-view="view-submit">📝 File Concern</li>
+      <li class="nav-item" data-view="view-track">🔍 Track Request</li>
+      <li class="nav-item" data-view="view-student-portal" id="navStudentPortal">📂 My Concerns</li>
+      <li class="nav-item" data-view="view-office-triage" id="navOfficeTriage">🏢 Office Triage</li>
+      <li class="nav-item" data-view="view-admin-dashboard" id="navAdminDashboard">📊 Analytics</li>
+      <li class="nav-item" data-view="view-faqs">📚 Knowledge Base</li>
+      <li class="nav-item" data-view="view-audit" id="navAudit">🛡️ Audit & Privacy</li>
+      <li class="nav-item" data-view="view-compliance">📑 Compliance Sheet</li>
+    </ul>
+
+    <div class="user-profile-badge" id="userProfileBadge">
+      <div class="user-avatar" id="userAvatar">RG</div>
+      <div class="user-meta">
+        <div class="name" id="userNameDisplay">Ron Gabriel Baylon</div>
+        <div class="role" id="userRoleDisplay">BS Information Systems (Student)</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="main-content">
+    
+    <!-- 1. LANDING / HERO VIEW -->
+    <section id="view-landing" class="view-section active">
+      <div class="hero-card">
+        <div class="hero-badge">Official CHMSU Service Portal</div>
+        <h2 class="hero-title">Empowering Students with <span>Transparent & Traceable</span> University Services</h2>
+        <p class="hero-desc">
+          Welcome to the Carlos Hilado Memorial State University Student Relationship Management System. Submit academic and administrative concerns, track resolution status in real-time with unique tracking codes, and collaborate directly with university offices.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="App.navigateTo('view-submit')">
+            <span>📝 File a Concern or Request</span>
+          </button>
+          <button class="btn btn-gold" onclick="App.navigateTo('view-track')">
+            <span>🔍 Track Request Status</span>
+          </button>
+          <button class="btn btn-outline" onclick="App.navigateTo('view-faqs')">
+            <span>📚 Browse Knowledge Base</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Action Cards Grid -->
+      <div class="quick-cards-grid">
+        <div class="action-card" onclick="App.navigateTo('view-submit', { office: 'REG' })">
+          <div class="action-card-icon">📜</div>
+          <h3>Registrar Records</h3>
+          <p>Official Transcript of Records (TOR), Certifications, Evaluation of Grades, and Honorable Dismissal.</p>
+        </div>
+
+        <div class="action-card" onclick="App.navigateTo('view-submit', { office: 'OSAS' })">
+          <div class="action-card-icon gold">🎖️</div>
+          <h3>Student Affairs (OSAS)</h3>
+          <p>Student ID validation, recognized club permits, scholarship inquiries, and student welfare support.</p>
+        </div>
+
+        <div class="action-card" onclick="App.navigateTo('view-submit', { office: 'GUIDANCE' })">
+          <div class="action-card-icon blue">🩺</div>
+          <h3>Guidance & Counseling</h3>
+          <p>Confidential mental health consultations, personal counseling, and academic adjustment (RA 10173 Protected).</p>
+        </div>
+
+        <div class="action-card" onclick="App.navigateTo('view-submit', { office: 'MIS' })">
+          <div class="action-card-icon purple">💻</div>
+          <h3>MIS / IT Services</h3>
+          <p>CHMSU Student Portal access, campus Wi-Fi, institutional Google Workspace email, and LMS accounts.</p>
+        </div>
+      </div>
+
+      <!-- Live Operational Highlights & Citizen's Charter -->
+      <div class="card-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">🏛️ CHMSU Citizen's Charter & Service Standards (RA 11032)</h3>
+            <p class="panel-subtitle">Transparent processing windows across all four university campuses</p>
+          </div>
+          <span class="badge" style="background:rgba(16,185,129,0.15); color:#6ee7b7; border:1px solid rgba(16,185,129,0.3); padding:4px 10px; border-radius:12px; font-size:0.75rem;">
+            🟢 Operational System Active
+          </span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
+          <div style="background:var(--slate-800); padding:16px; border-radius:var(--radius-md); border:1px solid rgba(255,255,255,0.06);">
+            <div style="font-weight:700; color:var(--white); margin-bottom:6px;">⏱️ Standard Resolution SLA</div>
+            <p style="font-size:0.8rem; color:var(--slate-400);">
+              Routine concerns are resolved within <strong>1 to 3 working days</strong>. Urgent/Critical concerns are prioritized within 24 to 48 hours.
+            </p>
+          </div>
+          <div style="background:var(--slate-800); padding:16px; border-radius:var(--radius-md); border:1px solid rgba(255,255,255,0.06);">
+            <div style="font-weight:700; color:var(--white); margin-bottom:6px;">🛡️ Data Privacy Act of 2012 (RA 10173)</div>
+            <p style="font-size:0.8rem; color:var(--slate-400);">
+              Student records and sensitive guidance concerns are safeguarded with role-based access restrictions and encrypted audit trails.
+            </p>
+          </div>
+          <div style="background:var(--slate-800); padding:16px; border-radius:var(--radius-md); border:1px solid rgba(255,255,255,0.06);">
+            <div style="font-weight:700; color:var(--white); margin-bottom:6px;">⭐ Student Satisfaction Evaluation</div>
+            <p style="font-size:0.8rem; color:var(--slate-400);">
+              Every resolved ticket provides students with a 5-star evaluation to continually elevate service quality at CHMSU.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SUBMIT CONCERN / SERVICE REQUEST VIEW -->
+    <section id="view-submit" class="view-section">
+      <div class="card-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">📝 Submit a Concern or Service Request</h3>
+            <p class="panel-subtitle">Fill in the details below. A unique tracking reference and security PIN will be issued upon submission.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="App.showScannerModal()">
+            📷 Direct Document Scanner
+          </button>
+        </div>
+
+        <form id="submitConcernForm">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px;">
+            <div class="form-group">
+              <label class="form-label">Student Full Name <span class="required">*</span></label>
+              <input type="text" id="inputStudentName" class="form-control" placeholder="e.g. Ron Gabriel H. Baylon" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Student ID Number <span class="required">*</span></label>
+              <input type="text" id="inputStudentIdNumber" class="form-control" placeholder="e.g. 2022-01429-T" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">CHMSU Institutional Email <span class="required">*</span></label>
+              <input type="email" id="inputStudentEmail" class="form-control" placeholder="e.g. student@chmsu.edu.ph" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Campus <span class="required">*</span></label>
+              <select id="inputCampus" class="form-select" required>
+                <option value="Talisay (Main)">Talisay (Main Campus)</option>
+                <option value="Fortune Towne">Fortune Towne Campus</option>
+                <option value="Binalbagan">Binalbagan Campus</option>
+                <option value="Alijis">Alijis Campus</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">College / Academic Unit</label>
+              <input type="text" id="inputCollege" class="form-control" placeholder="e.g. College of Information and Communications Technology">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Degree Program & Year Level</label>
+              <input type="text" id="inputProgram" class="form-control" placeholder="e.g. BS Information Systems - 4th Year">
+            </div>
+          </div>
+
+          <hr style="border-color:rgba(255,255,255,0.08); margin:18px 0 24px 0;">
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px;">
+            <div class="form-group">
+              <label class="form-label">Target University Office <span class="required">*</span></label>
+              <select id="inputOffice" class="form-select" required onchange="App.onOfficeSelected(this.value)">
+                <option value="">-- Select Responsible Office --</option>
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Concern Category <span class="required">*</span></label>
+              <select id="inputCategory" class="form-select" required>
+                <option value="">-- Select Office First --</option>
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Priority Level <span class="required">*</span></label>
+              <select id="inputPriority" class="form-select" required>
+                <option value="Routine">Routine (Standard 3-5 Working Days)</option>
+                <option value="Urgent">Urgent (24-48 Hours - Impending Deadline)</option>
+                <option value="Critical">Critical (Immediate Emergency / Graduation)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Subject / Purpose <span class="required">*</span></label>
+            <input type="text" id="inputSubject" class="form-control" placeholder="e.g. Request for Official Transcript of Records (TOR) with Dry Seal" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Detailed Description of Concern / Request <span class="required">*</span></label>
+            <textarea id="inputDescription" class="form-control" placeholder="Please provide specific details, courses, reference dates, or previous communication..." required></textarea>
+            <div class="form-helper">Be specific so the designated office personnel can quickly evaluate your request without unnecessary delays.</div>
+          </div>
+
+          <!-- Attachments & Scanning Recommendation -->
+          <div class="form-group">
+            <label class="form-label">Attach Supporting Documents (Receipts, Clearances, Valid IDs, Photos)</label>
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <input type="file" id="inputAttachments" class="form-control" multiple style="flex:1; min-width:240px;">
+              <button type="button" class="btn btn-outline" onclick="App.showScannerModal()">
+                📷 Use Camera / Direct Scanner
+              </button>
+            </div>
+            <div id="attachedFilesList" style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;"></div>
+            <div class="form-helper">Supported formats: PDF, PNG, JPG, JPEG, DOCX (Max 10MB each). Direct webcam snapshot supported.</div>
+          </div>
+
+          <!-- Confidentiality & Data Privacy Consent -->
+          <div style="background:var(--slate-800); padding:16px; border-radius:var(--radius-md); border:1px solid rgba(255,255,255,0.08); margin:20px 0;">
+            <div style="display:flex; align-items:flex-start; gap:10px; margin-bottom:12px;">
+              <input type="checkbox" id="inputConfidential" style="margin-top:4px;">
+              <label for="inputConfidential" style="font-size:0.85rem; color:var(--chmsu-gold-400); font-weight:600; cursor:pointer;">
+                🔒 Mark as Confidential Concern (Restricted to Guidance / Head Only)
+                <div style="font-weight:400; color:var(--slate-400); font-size:0.75rem; margin-top:2px;">
+                  Check this for sensitive personal, psychological, or disciplinary matters. Ticket details will be encrypted and hidden from non-authorized personnel under RA 10173.
+                </div>
+              </label>
+            </div>
+
+            <div style="display:flex; align-items:flex-start; gap:10px;">
+              <input type="checkbox" id="inputConsent" required style="margin-top:4px;">
+              <label for="inputConsent" style="font-size:0.825rem; color:var(--slate-300); cursor:pointer;">
+                I hereby declare that the information provided is true and correct. I authorize Carlos Hilado Memorial State University to process my personal data in accordance with the <strong>Philippine Data Privacy Act of 2012 (RA 10173)</strong> for legitimate university concern processing. <span class="required">*</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:12px;">
+            <button type="reset" class="btn btn-outline">Clear Form</button>
+            <button type="submit" class="btn btn-primary" id="btnSubmitTicket">
+              <span>🚀 Submit Concern & Generate Reference</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. TRACK REQUEST STATUS VIEW -->
+    <section id="view-track" class="view-section">
+      <div class="card-panel" style="max-width:750px; margin:0 auto 30px auto;">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">🔍 Track Request Status</h3>
+            <p class="panel-subtitle">Enter your Ticket Reference Number and 4-digit PIN (or Student ID) to check live progress.</p>
+          </div>
+        </div>
+
+        <form id="trackRequestForm" onsubmit="App.handleTrackSubmit(event)">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Ticket Reference Number <span class="required">*</span></label>
+              <input type="text" id="trackTicketNumber" class="form-control" placeholder="e.g. CHMSU-2026-0101" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">4-Digit Security PIN / Student ID <span class="required">*</span></label>
+              <input type="text" id="trackPin" class="form-control" placeholder="e.g. 4912 or 2022-01429-T" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;">
+            <span>🔎 Track Status & View Timeline</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Live Tracking Result Container -->
+      <div id="trackingResultContainer" style="display:none;"></div>
+    </section>
+
+    <!-- 4. STUDENT PORTAL (MY CONCERNS) -->
+    <section id="view-student-portal" class="view-section">
+      <div class="card-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">📂 My Submitted Concerns & Requests</h3>
+            <p class="panel-subtitle">Track your tickets, view staff responses, and provide satisfaction feedback</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="App.navigateTo('view-submit')">
+            + File New Request
+          </button>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap; align-items:center;">
+          <input type="text" id="studentSearchInput" class="form-control" placeholder="Search my requests..." style="max-width:320px;" oninput="App.renderStudentTickets()">
+          <select id="studentStatusFilter" class="form-select" style="max-width:200px;" onchange="App.renderStudentTickets()">
+            <option value="">All Statuses</option>
+            <option value="Submitted">Submitted</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table class="custom-table" id="studentTicketsTable">
+            <thead>
+              <tr>
+                <th>Reference No.</th>
+                <th>Target Office</th>
+                <th>Category</th>
+                <th>Subject</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Date Filed</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="studentTicketsBody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OFFICE TRIAGE & DEPARTMENT QUEUE (STAFF / HEAD VIEW) -->
+    <section id="view-office-triage" class="view-section">
+      <div class="card-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title" id="triagePanelTitle">🏢 Department Triage & Request Queue</h3>
+            <p class="panel-subtitle" id="triagePanelSubtitle">Review incoming student concerns, assign personnel, update status, and record resolutions.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="App.refreshTriage()">🔄 Refresh</button>
+            <button class="btn btn-gold btn-sm" onclick="App.exportCsvReport()">📥 Export CSV</button>
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:20px;">
+          <input type="text" id="triageSearchInput" class="form-control" placeholder="Search ticket # or student..." oninput="App.renderTriageTickets()">
+          <select id="triageOfficeFilter" class="form-select" onchange="App.renderTriageTickets()">
+            <option value="">All Departments</option>
+            <!-- Populated dynamically -->
+          </select>
+          <select id="triageStatusFilter" class="form-select" onchange="App.renderTriageTickets()">
+            <option value="">All Statuses</option>
+            <option value="Submitted">New Submissions</option>
+            <option value="In Progress">In Progress / Assigned</option>
+            <option value="Pending Student Action">Pending Student Response</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Closed">Closed</option>
+            <option value="Reopened">Reopened Concerns</option>
+          </select>
+          <select id="triagePriorityFilter" class="form-select" onchange="App.renderTriageTickets()">
+            <option value="">All Priorities</option>
+            <option value="Routine">Routine</option>
+            <option value="Urgent">Urgent</option>
+            <option value="Critical">Critical</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table class="custom-table" id="triageTicketsTable">
+            <thead>
+              <tr>
+                <th>Reference No.</th>
+                <th>Student</th>
+                <th>Department</th>
+                <th>Subject</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Assigned To</th>
+                <th>SLA Due</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="triageTicketsBody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. UNIVERSITY ANALYTICS & EXECUTIVE DASHBOARD (SUPERADMIN) -->
+    <section id="view-admin-dashboard" class="view-section">
+      <div class="panel-header">
+        <div>
+          <h2 style="font-size:1.5rem; font-weight:800; color:var(--white);">📊 University Institutional Analytics</h2>
+          <p class="panel-subtitle">Executive monitoring of student relationship metrics, SLA compliance, and office efficiency across CHMSU.</p>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-outline btn-sm" onclick="App.showPrintReportModal()">🖨️ Print Formal Report</button>
+          <button class="btn btn-gold btn-sm" onclick="App.exportCsvReport()">📥 Export CSV Data</button>
+        </div>
+      </div>
+
+      <!-- KPI Grid -->
+      <div class="kpi-grid" id="analyticsKpiGrid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Submissions</div>
+          <div class="kpi-value" id="kpiTotal">0</div>
+          <div class="kpi-subtext">Across all university offices</div>
+        </div>
+
+        <div class="kpi-card blue">
+          <div class="kpi-label">Active / In Progress</div>
+          <div class="kpi-value" id="kpiActive">0</div>
+          <div class="kpi-subtext">Currently assigned to personnel</div>
+        </div>
+
+        <div class="kpi-card gold">
+          <div class="kpi-label">Urgent / Critical</div>
+          <div class="kpi-value" id="kpiUrgent">0</div>
+          <div class="kpi-subtext">High-priority requests</div>
+        </div>
+
+        <div class="kpi-card purple">
+          <div class="kpi-label">Resolved & Closed</div>
+          <div class="kpi-value" id="kpiResolved">0</div>
+          <div class="kpi-subtext">Successfully fulfilled</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">Average CSAT Score</div>
+          <div class="kpi-value" id="kpiCsat">5.0 ★</div>
+          <div class="kpi-subtext" id="kpiCsatTotal">Based on student evaluations</div>
+        </div>
+      </div>
+
+      <!-- Analytics Charts Grid -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:20px; margin-bottom:24px;">
+        <div class="card-panel" style="margin-bottom:0;">
+          <h3 class="panel-title" style="margin-bottom:16px;">🍩 Overall Ticket Status Distribution</h3>
+          <div id="chartStatusContainer"></div>
+        </div>
+
+        <div class="card-panel" style="margin-bottom:0;">
+          <h3 class="panel-title" style="margin-bottom:16px;">⏱️ Ease of Doing Business SLA Compliance</h3>
+          <div id="chartSlaContainer"></div>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="panel-title" style="margin-bottom:16px;">🏢 Department Workload & Resolution Efficiency</h3>
+        <div id="chartWorkloadContainer"></div>
+      </div>
+    </section>
+
+    <!-- 7. KNOWLEDGE BASE & FAQS -->
+    <section id="view-faqs" class="view-section">
+      <div class="card-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">📚 Knowledge Base & Frequently Asked Questions</h3>
+            <p class="panel-subtitle">Find quick answers and procedures before filing a ticket</p>
+          </div>
+        </div>
+
+        <div style="margin-bottom:24px;">
+          <input type="text" id="faqSearchInput" class="form-control" placeholder="Search keywords (e.g. TOR, ID replacement, Wi-Fi, counseling)..." oninput="App.searchFaqs(this.value)">
+        </div>
+
+        <div id="faqsListContainer" style="display:flex; flex-direction:column; gap:12px;">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AUDIT TRAIL & DATA PRIVACY (RA 10173) -->
+    <section id="view-audit" class="view-section">
+      <div class="card-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">🛡️ System Audit Trail & Data Privacy Governance</h3>
+            <p class="panel-subtitle">Immutable chronological log of all ticket submissions, status transitions, staff actions, and access events (Section 3.4.1 #12 & RA 10173).</p>
+          </div>
+          <span class="badge" style="background:rgba(59,130,246,0.15); color:#93c5fd; border:1px solid rgba(59,130,246,0.3); padding:4px 10px; border-radius:12px; font-size:0.75rem;">
+            🔒 RA 10173 Compliant
+          </span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="custom-table" id="auditTable">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>User / Actor</th>
+                <th>Role</th>
+                <th>Action</th>
+                <th>Target</th>
+                <th>IP Address</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="auditBody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CAPSTONE DEFENSE COMPLIANCE MATRIX -->
+    <section id="view-compliance" class="view-section">
+      <div class="card-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">📑 Capstone Defense Compliance Sheet & Proposal Alignment</h3>
+            <p class="panel-subtitle">Direct fulfillment of recommendations from Ron Gabriel Baylon's Research Proposal and Pre-Oral Defense Compliance Sheet.</p>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="App.showPrintReportModal()">🖨️ View Compliance Manuscript</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Requirement / Recommendation</th>
+                <th>System Feature / Action Taken</th>
+                <th>Interface / Module</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="complianceMatrixBody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ==========================================================================
+     MODALS
+     ========================================================================== -->
+
+<!-- 1. TICKET DETAIL & WORKSPACE MODAL -->
+<div class="modal-overlay" id="ticketModal">
+  <div class="modal-card wide">
+    <div class="modal-header">
+      <div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="ticket-number-badge" id="modalTicketNumber">CHMSU-2026-0000</span>
+          <span id="modalStatusBadge"></span>
+          <span id="modalPriorityBadge"></span>
+          <span id="modalConfidentialBadge"></span>
+        </div>
+        <h3 class="modal-title" id="modalSubject" style="margin-top:6px;">Ticket Subject</h3>
+      </div>
+      <button class="modal-close" onclick="App.closeModal('ticketModal')">&times;</button>
+    </div>
+
+    <!-- Stepper Progress Tracker -->
+    <div class="ticket-stepper" id="modalStepper">
+      <div class="step-node completed" id="stepSubmitted">
+        <div class="step-circle">1</div>
+        <div class="step-title">Submitted</div>
+      </div>
+      <div class="step-node" id="stepReview">
+        <div class="step-circle">2</div>
+        <div class="step-title">Under Review</div>
+      </div>
+      <div class="step-node" id="stepProgress">
+        <div class="step-circle">3</div>
+        <div class="step-title">In Progress</div>
+      </div>
+      <div class="step-node" id="stepResolved">
+        <div class="step-circle">4</div>
+        <div class="step-title">Resolved</div>
+      </div>
+      <div class="step-node" id="stepClosed">
+        <div class="step-circle">5</div>
+        <div class="step-title">Closed</div>
+      </div>
+    </div>
+
+    <!-- Ticket Metadata Grid -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; background:var(--slate-900); padding:14px; border-radius:var(--radius-md); border:1px solid rgba(255,255,255,0.06); margin-bottom:18px; font-size:0.8rem;">
+      <div>
+        <span style="color:var(--slate-400);">Student:</span>
+        <div style="font-weight:700; color:var(--white);" id="modalStudentName">--</div>
+        <div style="color:var(--slate-400); font-size:0.75rem;" id="modalStudentId">--</div>
+      </div>
+      <div>
+        <span style="color:var(--slate-400);">Target Office:</span>
+        <div style="font-weight:700; color:var(--chmsu-green-100);" id="modalOfficeName">--</div>
+      </div>
+      <div>
+        <span style="color:var(--slate-400);">Assigned Officer:</span>
+        <div style="font-weight:700; color:var(--white);" id="modalAssignedOfficer">Unassigned</div>
+      </div>
+      <div>
+        <span style="color:var(--slate-400);">SLA Due Date:</span>
+        <div style="font-weight:700; color:var(--chmsu-gold-400);" id="modalSlaDue">--</div>
+      </div>
+    </div>
+
+    <!-- Description & Attachments -->
+    <div style="margin-bottom:20px;">
+      <div class="form-label" style="font-size:0.825rem;">Description Narrative:</div>
+      <div id="modalDescription" style="background:var(--slate-900); padding:14px; border-radius:var(--radius-md); border:1px solid rgba(255,255,255,0.06); font-size:0.85rem; line-height:1.6; color:var(--slate-200);">
+        --
+      </div>
+      <div id="modalAttachmentsContainer" style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;"></div>
+    </div>
+
+    <!-- Staff Action Toolbar (Visible for Staff & Admin) -->
+    <div id="staffActionToolbar" style="background:rgba(0,104,55,0.15); border:1px solid rgba(16,185,129,0.25); border-radius:var(--radius-md); padding:16px; margin-bottom:20px;">
+      <div style="font-weight:700; color:var(--chmsu-green-100); font-size:0.85rem; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+        ⚙️ Office Management Actions:
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+        <div>
+          <label class="form-label" style="font-size:0.75rem;">Change Status:</label>
+          <select id="actionStatusSelect" class="form-select">
+            <option value="Under Review">Under Review</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Pending Student Action">Pending Student Response</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="form-label" style="font-size:0.75rem;">Assign To Staff:</label>
+          <select id="actionAssignSelect" class="form-select">
+            <option value="">-- Unassigned --</option>
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <div style="display:flex; align-items:flex-end;">
+          <button class="btn btn-primary btn-sm" onclick="App.applyTicketUpdate()" style="width:100%;">
+            💾 Apply Status Update
+          </button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <input type="text" id="actionResolutionNote" class="form-control" placeholder="Official resolution remarks or instructions for the student...">
+      </div>
+    </div>
+
+    <!-- Student CSAT Survey Trigger (if Resolved and viewing as student) -->
+    <div id="studentFeedbackTriggerPanel" style="display:none; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); border-radius:var(--radius-md); padding:16px; margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div style="font-weight:700; color:var(--chmsu-gold-400);">⭐ Resolution Evaluation Required</div>
+          <div style="font-size:0.8rem; color:var(--slate-300);">This concern was marked resolved. Please rate the university service or request reopening if unsatisfied.</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-gold btn-sm" onclick="App.showCsatModal()">Rate Service (CSAT)</button>
+          <button class="btn btn-outline btn-sm" onclick="App.showReopenModal()">Reopen Concern</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conversation Thread -->
+    <div style="margin-bottom:20px;">
+      <div class="panel-header" style="margin-bottom:10px;">
+        <span class="form-label" style="margin-bottom:0;">💬 Communication & Progress Stream</span>
+        <span style="font-size:0.75rem; color:var(--slate-400);" id="modalMessageCount">0 updates</span>
+      </div>
+      <div class="conversation-container" id="modalConversationThread">
+        <!-- Messages rendered here -->
+      </div>
+    </div>
+
+    <!-- Message Composer -->
+    <form id="ticketMessageForm" onsubmit="App.handleSendMessage(event)">
+      <div style="display:flex; gap:10px; align-items:flex-start;">
+        <div style="flex:1;">
+          <textarea id="modalNewMessageText" class="form-control" placeholder="Type a response or follow-up note..." style="min-height:75px;" required></textarea>
+          <div id="internalNoteToggleContainer" style="display:none; margin-top:6px;">
+            <label style="font-size:0.75rem; color:var(--chmsu-gold-400); cursor:pointer;">
+              <input type="checkbox" id="modalIsInternalNote"> 🔒 Post as Internal Personnel Memo (Hidden from student)
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="height:75px;">
+          Send
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 2. CSAT RATING MODAL -->
+<div class="modal-overlay" id="csatModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 class="modal-title">⭐ Citizen/Student Satisfaction (CSAT) Survey</h3>
+      <button class="modal-close" onclick="App.closeModal('csatModal')">&times;</button>
+    </div>
+    <form id="csatForm" onsubmit="App.handleCsatSubmit(event)">
+      <p style="font-size:0.85rem; color:var(--slate-300); margin-bottom:16px;">
+        Your feedback is vital in helping CHMSU uphold the Anti-Red Tape Authority (ARTA) and CHED service quality standards.
+      </p>
+
+      <div class="form-group" style="text-align:center;">
+        <label class="form-label">Overall Service Satisfaction <span class="required">*</span></label>
+        <div class="star-rating" id="csatStars">
+          <span class="star" data-rating="1">★</span>
+          <span class="star" data-rating="2">★</span>
+          <span class="star" data-rating="3">★</span>
+          <span class="star" data-rating="4">★</span>
+          <span class="star" data-rating="5">★</span>
+        </div>
+        <div style="font-size:0.8rem; font-weight:700; color:var(--chmsu-gold-400);" id="ratingLabel">Excellent (5 Stars)</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:16px;">
+        <div class="form-group">
+          <label class="form-label">Processing Timeliness</label>
+          <select id="csatTimeliness" class="form-select">
+            <option value="5">5 - Very Fast</option>
+            <option value="4">4 - Reasonable</option>
+            <option value="3">3 - Average</option>
+            <option value="2">2 - Delayed</option>
+            <option value="1">1 - Very Slow</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Staff Courtesy & Help</label>
+          <select id="csatHelpfulness" class="form-select">
+            <option value="5">5 - Highly Accommodating</option>
+            <option value="4">4 - Helpful</option>
+            <option value="3">3 - Standard</option>
+            <option value="2">2 - Needs Improvement</option>
+            <option value="1">1 - Unresponsive</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Suggestions / Comments for Office Improvement</label>
+        <textarea id="csatComments" class="form-control" placeholder="Share any feedback regarding your experience..."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-gold" style="width:100%;">
+        Submit Satisfaction Evaluation
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- 3. DIRECT SCANNER / WEBCAM MODAL (Pre-Oral Defense Recommendation) -->
+<div class="modal-overlay" id="scannerModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 class="modal-title">📷 Direct Document Scanning & Camera Capture</h3>
+      <button class="modal-close" onclick="App.closeScannerModal()">&times;</button>
+    </div>
+    <div>
+      <p style="font-size:0.8rem; color:var(--slate-300); margin-bottom:12px;">
+        As recommended during pre-oral defense, you can capture receipts, clearances, or forms directly through your webcam/camera.
+      </p>
+
+      <div class="scanner-viewport">
+        <video id="webcamVideo" class="scanner-video" autoplay playsinline muted></video>
+        <canvas id="snapshotCanvas" style="display:none;"></canvas>
+        <div class="scanner-overlay"></div>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:12px; margin-top:16px;">
+        <button class="btn btn-primary" onclick="App.captureSnapshot()">
+          📸 Snap Photo
+        </button>
+        <button class="btn btn-outline" onclick="App.closeScannerModal()">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. PRINT REPORT MODAL -->
+<div class="modal-overlay" id="printReportModal">
+  <div class="modal-card wide">
+    <div class="modal-header">
+      <h3 class="modal-title">🖨️ CHMSU SRM Official Compliance & Accomplishment Report</h3>
+      <button class="modal-close" onclick="App.closeModal('printReportModal')">&times;</button>
+    </div>
+    <div id="printReportContent" style="background:#fff; color:#0f172a; padding:24px; border-radius:var(--radius-md); max-height:65vh; overflow-y:auto; font-family:serif;">
+      <!-- Generated dynamically -->
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:16px;">
+      <button class="btn btn-outline" onclick="App.closeModal('printReportModal')">Close</button>
+      <button class="btn btn-primary" onclick="window.print()">Print Report</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Scripts -->
+<script src="/js/charts.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
