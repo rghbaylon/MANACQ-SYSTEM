@@ -757,7 +757,7 @@ app.get('/api/analytics/dashboard', (req, res) => {
 
   const slaPercentage = slaComplianceRow.total_evaluated > 0
     ? Math.round((slaComplianceRow.within_sla / slaComplianceRow.total_evaluated) * 100)
-    : 95;
+    : 0;
 
   // Recent 6 tickets
   const recentTickets = db.prepare(`
@@ -776,7 +776,7 @@ app.get('/api/analytics/dashboard', (req, res) => {
       inProgress,
       resolved,
       urgentCount,
-      avgCsat: avgRatingRow.avg_rating ? Number(avgRatingRow.avg_rating.toFixed(1)) : 4.8,
+      avgCsat: avgRatingRow.avg_rating ? Number(avgRatingRow.avg_rating.toFixed(1)) : 0,
       totalFeedback: avgRatingRow.total_feedback || 0,
       slaCompliance: slaPercentage
     },

@@ -43,7 +43,7 @@
     async logAudit(userId, userName, userRole, action, targetType, targetId, details) {
       try {
         const db = this.getDb();
-        const id = await this.nextSeq('audit_logs', 4);
+        const id = await this.nextSeq('audit_logs', 0);
         await db.collection('audit_logs').doc(String(id)).set({
           id,
           user_id: userId || null,
@@ -155,134 +155,21 @@
           batch.set(db.collection('faqs').doc(String(id)), { id, office_id, question, answer, category });
         });
 
-        const tickets = [
-          {
-            id: 1, ticket_number: 'CHMSU-2026-0101', tracking_pin: '4912', student_id: 9, student_id_number: '2022-01429-T',
-            student_name: 'Ron Gabriel H. Baylon', student_email: 'student@chmsu.edu.ph', student_campus: 'Talisay (Main)',
-            student_program: 'BS Information Systems', office_id: 1, category_id: 1, priority: 'Routine',
-            subject: 'Urgent Request for Official Transcript of Records (TOR) for Employment Onboarding',
-            description: 'Good day, Office of the Registrar. I have a job offer from an IT consulting firm in Bacolod City requiring my certified TOR with dry seal by next week. I have completed all clearance requirements and attached my payment receipt.',
-            is_confidential: 0, status: 'Resolved', assigned_to: 3,
-            resolution_summary: 'Your Official Transcript of Records (2 copies with dry seal and university serial number) has been prepared and released to the Registrar Release Window 2. You may claim it anytime between 8 AM to 4 PM.',
-            resolution_date: isoOffset(-DAY), sla_due_date: isoOffset(2 * DAY), is_archived: 0,
-            created_at: isoOffset(-4 * DAY), updated_at: isoOffset(-DAY)
-          },
-          {
-            id: 2, ticket_number: 'CHMSU-2026-0102', tracking_pin: '7731', student_id: 9, student_id_number: '2022-01429-T',
-            student_name: 'Ron Gabriel H. Baylon', student_email: 'student@chmsu.edu.ph', student_campus: 'Talisay (Main)',
-            student_program: 'BS Information Systems', office_id: 4, category_id: 13, priority: 'Urgent',
-            subject: 'Unable to access CHMSU Student Portal: Invalid Token Error upon login',
-            description: 'I cannot log in to view my pre-enrollment evaluation and current mid-term grades. The portal displays an HTTP 500 Invalid Session Token error repeatedly even after clearing browser cache.',
-            is_confidential: 0, status: 'In Progress', assigned_to: 6,
-            resolution_summary: null, resolution_date: null, sla_due_date: isoOffset(DAY), is_archived: 0,
-            created_at: isoOffset(-DAY), updated_at: isoOffset(-6 * HOUR)
-          },
-          {
-            id: 3, ticket_number: 'CHMSU-2026-0103', tracking_pin: '3389', student_id: 10, student_id_number: '2023-00812-F',
-            student_name: 'Angela M. Oñate', student_email: 'angela.onate@chmsu.edu.ph', student_campus: 'Fortune Towne',
-            student_program: 'CBA', office_id: 3, category_id: 10, priority: 'Routine',
-            subject: 'Request for One-on-One Psychological Guidance & Stress Management Consultation',
-            description: 'Requesting an appointment with a registered guidance counselor regarding severe anxiety during midterm presentations and academic work overload.',
-            is_confidential: 1, status: 'Assigned', assigned_to: 5,
-            resolution_summary: null, resolution_date: null, sla_due_date: isoOffset(2 * DAY), is_archived: 0,
-            created_at: isoOffset(-2 * DAY), updated_at: isoOffset(-DAY)
-          },
-          {
-            id: 4, ticket_number: 'CHMSU-2026-0104', tracking_pin: '8820', student_id: 11, student_id_number: '2022-02115-A',
-            student_name: 'Kheishia Faith G. Mationg', student_email: 'kheishia.mationg@chmsu.edu.ph', student_campus: 'Alijis',
-            student_program: 'CIT', office_id: 2, category_id: 6, priority: 'Routine',
-            subject: 'RFID Student ID Card Replacement after turnstile reader malfunction',
-            description: 'My student ID RFID chip stopped registering at the campus turnstile gate since last Monday. Security guards requested me to secure a replacement from OSAS.',
-            is_confidential: 0, status: 'Under Review', assigned_to: 4,
-            resolution_summary: null, resolution_date: null, sla_due_date: isoOffset(3 * DAY), is_archived: 0,
-            created_at: isoOffset(-12 * HOUR), updated_at: isoOffset(-3 * HOUR)
-          },
-          {
-            id: 5, ticket_number: 'CHMSU-2026-0105', tracking_pin: '9041', student_id: 9, student_id_number: '2022-01429-T',
-            student_name: 'Ron Gabriel H. Baylon', student_email: 'student@chmsu.edu.ph', student_campus: 'Talisay (Main)',
-            student_program: 'BS Information Systems', office_id: 8, category_id: 23, priority: 'Urgent',
-            subject: 'Pre-Oral Defense Compliance Submission & Panel Review Verification',
-            description: 'Submitting the complied pre-oral defense sheets for the capstone project. All panel recommendations regarding system direct scanning and table list layout have been integrated into the compliance report.',
-            is_confidential: 0, status: 'Resolved', assigned_to: 8,
-            resolution_summary: 'Compliance report has been reviewed by the CICS Capstone Committee. Recommendations satisfied and endorsed for final manuscript preparation.',
-            resolution_date: isoOffset(-5 * HOUR), sla_due_date: isoOffset(2 * DAY), is_archived: 0,
-            created_at: isoOffset(-3 * DAY), updated_at: isoOffset(-5 * HOUR)
-          }
-        ];
-        tickets.forEach((t) => {
-          batch.set(db.collection('tickets').doc(String(t.id)), t);
-        });
-
-        const timelines = [
-          [1, 1, 'Ticket Submitted', 'Ron Gabriel H. Baylon', 'Concern submitted online via CHMSU-SRMS portal with tracking PIN 4912.', -4 * DAY],
-          [2, 1, 'Under Review & Assigned', 'Prof. Maria Elena Santos', 'Assigned to Evaluation Officer Mr. Kevin Alcantara.', -3 * DAY],
-          [3, 1, 'Status Changed to In Progress', 'Mr. Kevin Alcantara', 'Verification of course curriculum and semester grade sheets ongoing.', -2 * DAY],
-          [4, 1, 'Resolution Provided', 'Mr. Kevin Alcantara', 'TOR generated, stamped, and ready for pickup at Registrar Release Window.', -DAY],
-          [5, 2, 'Ticket Submitted', 'Ron Gabriel H. Baylon', 'Concern filed under MIS / IT Services.', -DAY],
-          [6, 2, 'Assigned to MIS Staff', 'Engr. John Paul Silva', 'Assigned to System Administrator for authentication database check.', -12 * HOUR],
-          [7, 3, 'Confidential Ticket Submitted', 'Angela M. Oñate', 'Protected under RA 10173 and RA 9258. Only Guidance Office personnel can review contents.', -2 * DAY],
-          [8, 3, 'Appointment Queued', 'Dr. Carmela Fernandez, RGC', 'Scheduled initial confidential consultation.', -DAY],
-          [9, 4, 'Ticket Submitted', 'Kheishia Faith G. Mationg', 'Submitted to OSAS Alijis/Talisay desk.', -12 * HOUR],
-          [10, 4, 'Triaged', 'Dean Alex Ramos', 'Ticket queued for RFID re-encoding batch on Friday.', -3 * HOUR],
-          [11, 5, 'Compliance Filed', 'Ron Gabriel H. Baylon', 'Uploaded Pre-Oral Defense Compliance Report.', -3 * DAY],
-          [12, 5, 'Committee Review Completed', 'Dr. Allan Soriano', 'Panel verified direct webcam/document scan compliance.', -5 * HOUR]
-        ];
-        timelines.forEach(([id, ticket_id, action, performed_by, notes, offset]) => {
-          batch.set(db.collection('ticket_timeline').doc(String(id)), {
-            id, ticket_id, action, performed_by, notes, created_at: isoOffset(offset)
-          });
-        });
-
-        const messages = [
-          [1, 1, 9, 'Ron Gabriel H. Baylon', 'student', 'Attaching my scanned Official Receipt #893012 from Cashier for 2 TOR copies.', 0, -4 * DAY],
-          [2, 1, 3, 'Mr. Kevin Alcantara', 'staff', 'Internal Note: Student scholastic grades cross-verified against CICS 2022 curriculum. All passing marks confirmed.', 1, -2 * DAY],
-          [3, 1, 3, 'Mr. Kevin Alcantara', 'staff', 'Hello Ron! We have processed your TOR. It has been sealed and is ready for pickup at Window 2. Please bring a valid government ID or your student ID upon claiming.', 0, -DAY],
-          [4, 2, 6, 'Engr. John Paul Silva', 'office_head', 'Hello Ron. We observed a stale session lock in the SSO authentication cache for your student ID. We are resetting your active tokens right now.', 0, -5 * HOUR],
-          [5, 3, 5, 'Dr. Carmela Fernandez, RGC', 'office_head', 'Dear Angela, we have received your request with full confidentiality. We can accommodate you on Tuesday, 10:00 AM at Room 204 or via private Google Meet. Please let us know your preference.', 0, -22 * HOUR]
-        ];
-        messages.forEach(([id, ticket_id, user_id, sender_name, sender_role, message, is_internal, offset]) => {
-          batch.set(db.collection('ticket_messages').doc(String(id)), {
-            id, ticket_id, user_id, sender_name, sender_role, message, is_internal, created_at: isoOffset(offset)
-          });
-        });
-
-        const feedbacks = [
-          [1, 1, 5, 5, 5, 5, 'Very fast and transparent! I did not need to wait in line multiple times to know the progress of my TOR. Thank you CHMSU Registrar!', -18 * HOUR],
-          [2, 5, 5, 5, 5, 5, 'Panel feedback was processed smoothly and transparently through the system.', -2 * HOUR]
-        ];
-        feedbacks.forEach(([id, ticket_id, rating, timeliness_rating, staff_helpfulness_rating, resolution_clarity_rating, comments, offset]) => {
-          batch.set(db.collection('feedback').doc(String(ticket_id)), {
-            id, ticket_id, rating, timeliness_rating, staff_helpfulness_rating, resolution_clarity_rating, comments, submitted_at: isoOffset(offset)
-          });
-        });
-
-        const audits = [
-          [1, 1, 'System Administrator', 'admin', 'SYSTEM_INITIALIZATION', 'System', 'CHMSU-SRMS-CORE', '127.0.0.1', 'Cloud Firestore schemas, initial offices, and default roles initialized.', -4 * DAY],
-          [2, 9, 'Ron Gabriel H. Baylon', 'student', 'SUBMIT_TICKET', 'Ticket', 'CHMSU-2026-0101', '192.168.10.45', 'Submitted concern: Request for Official Transcript of Records (TOR)', -4 * DAY],
-          [3, 3, 'Mr. Kevin Alcantara', 'staff', 'RESOLVE_TICKET', 'Ticket', 'CHMSU-2026-0101', '192.168.10.12', 'Resolved request CHMSU-2026-0101 with pickup notification.', -DAY],
-          [4, 9, 'Ron Gabriel H. Baylon', 'student', 'SUBMIT_CSAT', 'Feedback', 'CHMSU-2026-0101', '192.168.10.45', 'Submitted 5-star CSAT evaluation for resolved ticket.', -18 * HOUR]
-        ];
-        audits.forEach(([id, user_id, user_name, user_role, action, target_type, target_id, ip_address, details, offset]) => {
-          batch.set(db.collection('audit_logs').doc(String(id)), {
-            id, user_id, user_name, user_role, action, target_type, target_id, ip_address, details, created_at: isoOffset(offset)
-          });
-        });
-
         const counters = {
-          tickets: 5,
+          tickets: 0,
           users: 12,
-          ticket_timeline: 12,
-          ticket_messages: 5,
+          ticket_timeline: 0,
+          ticket_messages: 0,
           ticket_attachments: 0,
-          feedback: 2,
-          audit_logs: 4
+          feedback: 0,
+          audit_logs: 0
         };
         Object.entries(counters).forEach(([key, seq]) => {
           batch.set(db.collection('counters').doc(key), { seq });
         });
 
         await batch.commit();
-        console.log('Cloud Firestore seeding completed!');
+        console.log('Cloud Firestore core reference seeding completed!');
       })().catch((err) => {
         this._seedPromise = null;
         throw err;
@@ -595,7 +482,7 @@
       if (priority === 'Urgent') baseSlaDays = Math.max(1, Math.floor(baseSlaDays / 2));
       if (priority === 'Critical') baseSlaDays = 1;
 
-      const ticketId = await this.nextSeq('tickets', 5);
+      const ticketId = await this.nextSeq('tickets', 0);
       const year = new Date().getFullYear();
       const ticketNumber = `CHMSU-${year}-${String(ticketId).padStart(4, '0')}`;
       const trackingPin = String(Math.floor(1000 + Math.random() * 9000));
@@ -643,7 +530,7 @@
         });
       }
 
-      const tlId = await this.nextSeq('ticket_timeline', 12);
+      const tlId = await this.nextSeq('ticket_timeline', 0);
       await db.collection('ticket_timeline').doc(String(tlId)).set({
         id: tlId,
         ticket_id: ticketId,
@@ -653,7 +540,7 @@
         created_at: nowIso
       });
 
-      const msgId = await this.nextSeq('ticket_messages', 5);
+      const msgId = await this.nextSeq('ticket_messages', 0);
       await db.collection('ticket_messages').doc(String(msgId)).set({
         id: msgId,
         ticket_id: ticketId,
@@ -740,7 +627,7 @@
 
       if (changed) {
         await ticketRef.update(patch);
-        const tlId = await this.nextSeq('ticket_timeline', 12);
+        const tlId = await this.nextSeq('ticket_timeline', 0);
         await db.collection('ticket_timeline').doc(String(tlId)).set({
           id: tlId,
           ticket_id: Number(id),
@@ -784,7 +671,7 @@
       const ticket = snap.data();
 
       const nowIso = new Date().toISOString();
-      const msgId = await this.nextSeq('ticket_messages', 5);
+      const msgId = await this.nextSeq('ticket_messages', 0);
       await db.collection('ticket_messages').doc(String(msgId)).set({
         id: msgId,
         ticket_id: Number(id),
@@ -799,7 +686,7 @@
       const patch = { updated_at: nowIso };
       if (sender_role === 'student' && ticket.status === 'Pending Student Action') {
         patch.status = 'In Progress';
-        const tlId = await this.nextSeq('ticket_timeline', 12);
+        const tlId = await this.nextSeq('ticket_timeline', 0);
         await db.collection('ticket_timeline').doc(String(tlId)).set({
           id: tlId,
           ticket_id: Number(id),
@@ -838,7 +725,7 @@
       const ticket = snap.data();
 
       const nowIso = new Date().toISOString();
-      const fbId = await this.nextSeq('feedback', 2);
+      const fbId = await this.nextSeq('feedback', 0);
       await db.collection('feedback').doc(String(id)).set({
         id: fbId,
         ticket_id: Number(id),
@@ -852,7 +739,7 @@
 
       await ticketRef.update({ status: 'Closed', updated_at: nowIso });
 
-      const tlId = await this.nextSeq('ticket_timeline', 12);
+      const tlId = await this.nextSeq('ticket_timeline', 0);
       await db.collection('ticket_timeline').doc(String(tlId)).set({
         id: tlId,
         ticket_id: Number(id),
@@ -882,7 +769,7 @@
       const nowIso = new Date().toISOString();
       await ticketRef.update({ status: 'Reopened', updated_at: nowIso });
 
-      const tlId = await this.nextSeq('ticket_timeline', 12);
+      const tlId = await this.nextSeq('ticket_timeline', 0);
       await db.collection('ticket_timeline').doc(String(tlId)).set({
         id: tlId,
         ticket_id: Number(id),
@@ -892,7 +779,7 @@
         created_at: nowIso
       });
 
-      const msgId = await this.nextSeq('ticket_messages', 5);
+      const msgId = await this.nextSeq('ticket_messages', 0);
       await db.collection('ticket_messages').doc(String(msgId)).set({
         id: msgId,
         ticket_id: Number(id),
@@ -982,7 +869,7 @@
       const totalFeedback = scopedFeedback.length;
       const avgCsat = totalFeedback > 0
         ? Number((scopedFeedback.reduce((sum, f) => sum + Number(f.rating), 0) / totalFeedback).toFixed(1))
-        : 4.8;
+        : 0;
 
       const departmentStats = offices.map(o => {
         const offTickets = allTickets.filter(t => t.office_id === o.id);
@@ -1007,7 +894,7 @@
 
       const evaluatedSla = scopedTickets.filter(t => doneStatuses.has(t.status) && t.resolution_date);
       const withinSla = evaluatedSla.filter(t => new Date(t.resolution_date) <= new Date(t.sla_due_date)).length;
-      const slaCompliance = evaluatedSla.length > 0 ? Math.round((withinSla / evaluatedSla.length) * 100) : 95;
+      const slaCompliance = evaluatedSla.length > 0 ? Math.round((withinSla / evaluatedSla.length) * 100) : 0;
 
       const officeMap = new Map(offices.map(o => [o.id, o]));
       const recentTickets = [...scopedTickets]
