@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+database.sqlite*
+uploads/
+.firebase/
+firebase-debug.log
+firestore-debug.log

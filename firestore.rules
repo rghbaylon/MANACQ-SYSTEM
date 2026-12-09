@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // CHMSU-SRMS Demo / Pre-Oral Defense Rules (Spark Plan)
+    // Allows the 1-click Demo Persona Switcher and public Reference+PIN tracker
+    // to operate without requiring Firebase Auth sign-in.
+    // Note: Before production deployment with real student records (RA 10173),
+    // enable Firebase Authentication and restrict reads/writes to request.auth != null
+    // and role/office claims.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

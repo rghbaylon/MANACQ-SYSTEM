@@ -708,11 +708,20 @@ const App = {
       // Attachments
       const attContainer = document.getElementById('modalAttachmentsContainer');
       if (ticket.attachments && ticket.attachments.length > 0) {
-        attContainer.innerHTML = ticket.attachments.map(a => `
-          <a href="/uploads/${a.filename}" target="_blank" class="badge" style="background:rgba(255,255,255,0.1); color:#fff; text-decoration:none; padding:4px 10px; border-radius:6px; display:inline-flex; align-items:center; gap:6px;">
-            📎 ${a.original_name} (${Math.round(a.file_size / 1024)} KB)
-          </a>
-        `).join('');
+        attContainer.innerHTML = ticket.attachments.map((a, idx) => {
+          if (a.data_url) {
+            return `
+              <button type="button" onclick="App.openAttachment(${idx})" class="badge" style="background:rgba(255,255,255,0.1); color:#fff; border:none; cursor:pointer; padding:4px 10px; border-radius:6px; display:inline-flex; align-items:center; gap:6px;">
+                📎 ${a.original_name} (${Math.round(a.file_size / 1024)} KB)
+              </button>
+            `;
+          }
+          return `
+            <a href="/uploads/${a.filename}" target="_blank" class="badge" style="background:rgba(255,255,255,0.1); color:#fff; text-decoration:none; padding:4px 10px; border-radius:6px; display:inline-flex; align-items:center; gap:6px;">
+              📎 ${a.original_name} (${Math.round(a.file_size / 1024)} KB)
+            </a>
+          `;
+        }).join('');
       } else {
         attContainer.innerHTML = '<span style="color:#64748b; font-size:0.75rem;">No file attachments</span>';
       }
@@ -1120,8 +1129,7 @@ const App = {
 
     try {
       const data = await API.getDashboardAnalytics();
-      const reportRes = await fetch('/api/reports/export?format=json');
-      const reportData = await reportRes.json();
+      const reportData = await API.exportReport('json');
 
       content.innerHTML = `
         <div style="text-align:center; border-bottom:2px solid #006837; padding-bottom:14px; margin-bottom:20px;">
@@ -1201,9 +1209,30 @@ const App = {
     }
   },
 
-  exportCsvReport() {
-    window.open('/api/reports/export?format=csv', '_blank');
-    this.showToast('Downloading CHMSU-SRMS Compliance CSV Report...', 'success');
+  async exportCsvReport() {
+    try {
+      await API.downloadCsvReport();
+      this.showToast('Downloading CHMSU-SRMS Compliance CSV Report...', 'success');
+    } catch (err) {
+      this.showToast(err.message || 'Failed to export CSV report', 'error');
+    }
+  },
+
+  openAttachment(idx) {
+    const att = this.currentTicket?.attachments?.[idx];
+    if (!att) return;
+    if (!att.data_url) {
+      window.open(`/uploads/${att.filename}`, '_blank');
+      return;
+    }
+    fetch(att.data_url)
+      .then(res => res.blob())
+      .then(blob => {
+        const blobUrl = URL.createObjectURL(blob);
+        window.open(blobUrl, '_blank');
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+      })
+      .catch(() => this.showToast('Unable to open attachment preview', 'error'));
   },
 
   // Modal close utility
