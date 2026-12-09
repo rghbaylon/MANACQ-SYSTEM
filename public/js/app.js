@@ -1033,6 +1033,10 @@ const App = {
 
     try {
       const logs = await API.getAuditLogs(30);
+      if (logs.length === 0) {
+        tableBody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:#94a3b8;">No audit records yet.</td></tr>';
+        return;
+      }
       tableBody.innerHTML = logs.map(l => `
         <tr>
           <td style="font-size:0.75rem; color:#94a3b8; white-space:nowrap;">${new Date(l.created_at).toLocaleString()}</td>

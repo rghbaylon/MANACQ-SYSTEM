@@ -92,8 +92,8 @@ const SRMSCharts = {
       const total = item.total_tickets || 0;
       const resolved = item.resolved_tickets || 0;
       const active = item.active_tickets || 0;
-      const pct = Math.round((total / maxValue) * 100);
       const resPct = total > 0 ? Math.round((resolved / total) * 100) : 0;
+      const activePct = total > 0 ? Math.round((active / total) * 100) : 0;
 
       return `
         <div style="margin-bottom:14px;">
@@ -103,7 +103,7 @@ const SRMSCharts = {
           </div>
           <div style="width:100%; height:12px; background:#1e293b; border-radius:6px; overflow:hidden; display:flex;">
             <div style="width:${resPct}%; height:100%; background:#10b981; transition:width 0.5s ease;" title="Resolved: ${resolved}"></div>
-            <div style="width:${100 - resPct}%; height:100%; background:#f59e0b; transition:width 0.5s ease;" title="Active: ${active}"></div>
+            <div style="width:${activePct}%; height:100%; background:#f59e0b; transition:width 0.5s ease;" title="Active: ${active}"></div>
           </div>
         </div>
       `;
